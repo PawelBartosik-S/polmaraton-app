@@ -58,7 +58,7 @@ if st.button("Analizuj i oblicz"):
                 czas_5km = float(parts[2]) # Tu już mamy gotową liczbę minut
 
                 # --- 2. WALIDACJA (Teraz używa tylko czas_5km) ---
-                if wiek > 120:
+                if wiek > 100:
                     st.balloons()
                     st.warning("🦖 **Niesamowity wynik!** Gratulujemy długowieczności, ale nasz model trenował z biegaczami do 100 lat.")
                     st.stop()
