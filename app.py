@@ -48,14 +48,29 @@ if st.button("Analizuj i oblicz"):
                 
                 # --- WZMOCNIONE CZYSZCZENIE (Sanitizer) ---
                 raw_output = response.choices[0].message.content.strip()
-                # Zamieniamy średniki i nowie linie na przecinki, usuwamy spacje
                 clean_output = raw_output.replace(';', ',').replace('\n', ',').replace(' ', '')
                 parts = [p for p in clean_output.split(',') if p]
 
-                # Przypisanie danych - NIE UŻYWAMY JUŻ 'czas_raw'
-                plec_raw = parts[0].upper()[0] 
-                wiek = float(parts[1])
-                czas_5km = float(parts[2]) # Tu już mamy gotową liczbę minut
+                try:
+                    # 1. Zabezpieczenie przed brakiem danych (np. "nie biegam")
+                    if len(parts) < 3:
+                        st.error("⚠️ AI nie mogło odnaleźć wszystkich danych (płeć, wiek i czas). Spróbuj napisać np. 'Mam 40 lat i biegam 5km w 25 min'.")
+                        st.stop()
+
+                    # 2. Przypisanie danych
+                    plec_raw = parts[0].upper()[0] 
+                    wiek = float(parts[1])
+                    czas_5km = float(parts[2])
+
+                    # 3. Zabezpieczenie przed zerowym czasem
+                    if czas_5km <= 0:
+                        st.error("⚠️ Nie podano czasu biegu. Model potrzebuje Twojego wyniku na 5 km.")
+                        st.stop()
+
+                except (ValueError, IndexError):
+                    st.error("⚠️ Problem z formatowaniem danych. Wpisz dane w prostszy sposób.")
+                    st.stop()
+                
 
                 # --- 2. WALIDACJA (Teraz używa tylko czas_5km) ---
                 if wiek > 100:
