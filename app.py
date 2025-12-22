@@ -153,3 +153,5 @@ if st.button("Analizuj i oblicz"):
 
             except Exception as e:
                 st.error(f"Wystąpił błąd: {e}")
+st.markdown("---")
+st.caption(" Built with Python, Scikit-learn & GPT-5-mini by Paweł B.| Data source: Półmaraton Wrocławski 2022-2023")
